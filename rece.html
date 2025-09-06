@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Recipe Cards</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem;
+      background: #ff6f61;
+      color: white;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    /* Recipe Gallery Layout */
+    .recipe-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .recipe-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .recipe-card:hover {
+      transform: scale(1.02);
+    }
+
+    .recipe-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .recipe-content {
+      padding: 1.5rem;
+    }
+
+    .recipe-content h2 {
+      margin-bottom: 0.5rem;
+      color: #ff6f61;
+    }
+
+    .recipe-content p {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .recipe-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: #555;
+      flex-wrap: wrap;
+    }
+
+    .recipe-content h3 {
+      margin-top: 1rem;
+      color: #333;
+    }
+
+    .recipe-content ul, .recipe-content ol {
+      margin: 0.5rem 0 1rem 1.5rem;
+    }
+
+    button {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #e85a4f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #333;
+      color: white;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍴 Delicious Recipes</h1>
+    <p>Find step-by-step recipes with ingredients, cooking time, and more!</p>
+  </header>
+
+  <main class="recipe-gallery">
+    <!-- Recipe Card 1 -->
+    <article class="recipe-card">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Pasta Dish">
+      <div class="recipe-content">
+        <h2>Classic Italian Pasta</h2>
+        <p>A quick and delicious Italian pasta with tomato sauce and fresh herbs.</p>
+        <div class="recipe-meta">
+          <span><i class="fa-regular fa-clock"></i> Prep: 15 min</span>
+          <span><i class="fa-solid fa-fire-burner"></i> Cook: 25 min</span>
+          <span><i class="fa-solid fa-user-group"></i> Servings: 2</span>
+        </div>
+        <h3>Ingredients</h3>
+        <ul>
+          <li>200g Spaghetti</li>
+          <li>2 tbsp Olive Oil</li>
+          <li>2 cloves Garlic</li>
+          <li>1 cup Tomato Sauce</li>
+          <li>Fresh Basil</li>
+        </ul>
+        <h3>Instructions</h3>
+        <ol>
+          <li>Boil pasta until al dente.</li>
+          <li>Sauté garlic in olive oil.</li>
+          <li>Add tomato sauce and simmer.</li>
+          <li>Mix pasta with sauce, garnish with basil.</li>
+        </ol>
+        <button onclick="window.print()">🖨 Print Recipe</button>
+      </div>
+    </article>
+
+    <!-- Recipe Card 2 -->
+    <article class="recipe-card">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187" alt="Salad Dish">
+      <div class="recipe-content">
+        <h2>Fresh Garden Salad</h2>
+        <p>A healthy mix of fresh greens, veggies, and light dressing.</p>
+        <div class="recipe-meta">
+          <span><i class="fa-regular fa-clock"></i> Prep: 10 min</span>
+          <span><i class="fa-solid fa-fire-burner"></i> Cook: 0 min</span>
+          <span><i class="fa-solid fa-user-group"></i> Servings: 4</span>
+        </div>
+        <h3>Ingredients</h3>
+        <ul>
+          <li>1 cup Lettuce</li>
+          <li>1 Tomato</li>
+          <li>1 Cucumber</li>
+          <li>½ Onion</li>
+          <li>Olive Oil & Lemon Juice</li>
+        </ul>
+        <h3>Instructions</h3>
+        <ol>
+          <li>Wash and chop all veggies.</li>
+          <li>Mix in a large bowl.</li>
+          <li>Add dressing and toss gently.</li>
+        </ol>
+        <button onclick="window.print()">🖨 Print Recipe</button>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Made with ❤️ during Week 3 Project | Motioncut Internship</p>
+  </footer>
+
+</body>
+</html>
